@@ -17,6 +17,11 @@ The user's personal setup for development variables. The team still uses `.env`;
   | `/shared/firebase-web` | `/adm-web`, `/student-web` |
 
 - A value set in the repo folder overrides an imported one. Keep a shared value only in `/shared`, never duplicated in a repo folder.
+- A value that two or more repos need MUST live once under `/shared/<category>`, even when the repos read it under different names:
+  - **Same name in every repo:** import the `/shared` folder into each repo folder.
+  - **Different names** (e.g. `VITE_TURNSTILE_SITE_KEY` in student-web, `PUBLIC_TURNSTILE_SITE_KEY` in web): store it once under a neutral name, `/shared/turnstile/SITE_KEY`, and in each repo folder create the name that repo reads with a **secret reference** as its value: `${dev.shared.turnstile.SITE_KEY}`. An import cannot rename a variable; a reference can. `infisical run` resolves it, so the process gets the real value.
+  - Reference syntax: `${KEY}` is the same folder, `${dev.KEY}` is the root of `dev`, `${dev.shared.turnstile.KEY}` is `/shared/turnstile` in `dev` (folders become dots).
+  - Quote the value in the shell so it is not expanded: `infisical secrets set --path /web 'PUBLIC_TURNSTILE_SITE_KEY=${dev.shared.turnstile.SITE_KEY}'`.
 
 ## How the repos use it
 
