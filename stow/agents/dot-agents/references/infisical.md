@@ -16,6 +16,14 @@ The user's personal setup for development variables. The team still uses `.env`;
   | `/shared/redis` | `/api`, `/worker` |
   | `/shared/firebase-web` | `/adm-web`, `/student-web` |
 
+- Values that repos read under different names reach them through **secret references**:
+
+  | Shared value | Referenced as |
+  | --- | --- |
+  | `/shared/turnstile/SITE_KEY` | `/web:PUBLIC_TURNSTILE_SITE_KEY`, `/student-web:VITE_TURNSTILE_SITE_KEY` |
+  | `/shared/urls/LANDING_URL` | `/web:PUBLIC_SITE_URL`, `/adm-web:VITE_LANDING_URL`, `/student-web:VITE_LANDING_URL` |
+  | `/shared/urls/STUDENT_URL` | `/api:FRONTEND_STUDENT_URL`, `/adm-web:VITE_STUDENT_URL` |
+
 - A value set in the repo folder overrides an imported one. Keep a shared value only in `/shared`, never duplicated in a repo folder.
 - A value that two or more repos need MUST live once under `/shared/<category>`, even when the repos read it under different names:
   - **Same name in every repo:** import the `/shared` folder into each repo folder.
