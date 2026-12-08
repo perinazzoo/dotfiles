@@ -44,7 +44,7 @@ These files are not loaded up front. Read one when the task matches its row.
 
 | When | Read |
 | --- | --- |
-| Adding, changing, or reading dev environment variables; a `paseo.json` script failing on `infisical`; setting up a repo or worktree for local dev | `~/.agents/docs/infisical.md` |
+| Adding, changing, or reading dev environment variables; a `paseo.json` script failing on `infisical`; setting up a repo or worktree for local dev | `~/.agents/references/infisical.md` |
 
 ## RTK
 
