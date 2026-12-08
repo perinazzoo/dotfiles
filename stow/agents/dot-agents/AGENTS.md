@@ -38,6 +38,14 @@ Short sentences. Commit subject MUST be imperative mood (`add`, not `added`/`add
 
 User-facing text MUST be in Brazilian Portuguese (pt-BR).
 
+## References
+
+These files are not loaded up front. Read one when the task matches its row.
+
+| When | Read |
+| --- | --- |
+| Adding, changing, or reading dev environment variables; a `paseo.json` script failing on `infisical`; setting up a repo or worktree for local dev | `~/.agents/docs/infisical.md` |
+
 ## RTK
 
 @~/.claude/RTK.md
