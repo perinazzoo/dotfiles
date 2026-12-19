@@ -1,8 +1,27 @@
 > **The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY in this file are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).**
 
+## References
+
+These files are not loaded up front. Read one when the task matches its row.
+
+| When | Read |
+| --- | --- |
+| Adding, changing, or reading dev environment variables; a `paseo.json` script failing on `infisical`; setting up a repo or worktree for local dev | `~/.agents/references/infisical.md` |
+| Implementing or debugging in an area the repo's `docs/solutions/` covers (category folders, YAML frontmatter with `module`, `tags`, `problem_type`) | the matching file in `docs/solutions/` |
+| Orienting in a repo that has `CONCEPTS.md`, or discussing its domain vocabulary | `CONCEPTS.md` |
+| Running tests, services, or the database in a Paseo worktree | the repo's `docs/worktrees.md`, when present |
+
 ## Directives
 
 Short sentences. Commit subject MUST be imperative mood (`add`, not `added`/`adds`); body only for a fact the diff cannot show. Comments only where code needs clarification — never narration.
+
+## Principles
+
+- **KISS first:** the simplest solution that solves the problem. This principle governs all the others, to avoid overengineering.
+- **YAGNI:** do not build what is not needed now. No speculative abstraction, configuration, or generality.
+- **DRY:** keep a single source of truth. Reuse existing code, patterns, and libraries before rewriting them.
+- Apply GoF design patterns only when the problem justifies them — as a tool for decoupling and extensibility, not ornamentation.
+- Backend services follow the Twelve-Factor App: config in the environment, stateless processes, logs as an event stream.
 
 ## Code comments
 
@@ -36,15 +55,15 @@ Short sentences. Commit subject MUST be imperative mood (`add`, not `added`/`add
 
 ## Language
 
-User-facing text MUST be in Brazilian Portuguese (pt-BR).
+Replies, reports, and summaries to the user MUST be in Brazilian Portuguese (pt-BR). This does not cover a project's code, UI copy, or docs — the project decides those.
 
-## References
+## Chat register
 
-These files are not loaded up front. Read one when the task matches its row.
+Write every report, summary, or handoff to the user through the `ce-noslop` skill. This applies when you are the top-level agent writing to the user, not when you are a subagent reporting to its caller. Do not apply it to code, config, verbatim quotes, or text the user asked to post as written.
 
-| When | Read |
-| --- | --- |
-| Adding, changing, or reading dev environment variables; a `paseo.json` script failing on `infisical`; setting up a repo or worktree for local dev | `~/.agents/references/infisical.md` |
+## Compounding
+
+After a solved, verified problem, offer once to invoke the `ce-compound` skill at the completion checkpoint only when the work produced durable project reasoning that is not readily recoverable from the final code, tests, types, comments, or existing documentation, and losing it would plausibly cause recurrence, material risk, or substantial rediscovery. Apply this counterfactual: if the learning document disappeared, would a future engineer reading the final implementation still be likely to repeat the mistake or redo substantial investigation? If not, do not offer. Completion, effort, and diff size alone are not enough. Offer at the checkpoint so a qualifying learning can ship in the PR that produced it, and only where the repository treats captured learnings as tracked, committed knowledge.
 
 ## RTK
 
