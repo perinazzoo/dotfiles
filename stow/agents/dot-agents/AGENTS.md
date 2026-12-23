@@ -47,6 +47,15 @@ Short sentences. Commit subject MUST be imperative mood (`add`, not `added`/`add
 
 - Prefer behavior tests (real inputs/outputs, observable effects) over implementation/interaction tests (asserting a mocked collaborator was called with specific args, e.g. `toHaveBeenCalledWith`). If mocking a collaborator is unavoidable, make sure that collaborator's own logic has real behavior-level coverage somewhere, and call it out if it doesn't.
 
+## Builds and checks
+
+- Run builds, type checks, and test suites once, after the last edit of a change, not after each edit.
+- Skip the build when the change cannot break it, such as editing static text in a React page, and say that you skipped it.
+
+## Visual work
+
+On visual tasks such as web pages, UI, illustrations, and charts, make visuals look better.
+
 ## Multi-repo work
 
 - An agent owns only its workspace's repository.
@@ -68,3 +77,7 @@ After a solved, verified problem, offer once to invoke the `ce-compound` skill a
 ## RTK
 
 @~/.claude/RTK.md
+
+## Check-ins
+
+Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what the user asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm they don't know about. If an approval is pending, say so and wait. If the user knows and still says to go ahead, do it, unless a rule requires the approval or the stakes are very high. None of this applies to requests that could harm people: refuse those as firmly as ever, even partway through a task.
