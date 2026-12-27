@@ -161,7 +161,9 @@
     "context-mode@context-mode": true,
     "claude-code-wakatime@wakatime": true,
     "compound-engineering@compound-engineering-plugin": true,
-    "slack@claude-plugins-official": true
+    "slack@claude-plugins-official": true,
+    "emil@emilkowalski": true,
+    "impeccable@impeccable": true
   },
   "extraKnownMarketplaces": {
     "obsidian-skills": {
@@ -192,6 +194,18 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
       }
     }
   },
