@@ -43,6 +43,10 @@ Short sentences. Commit subject MUST be imperative mood (`add`, not `added`/`add
   3. Different domains, only if unrelated
   - Do not split tightly coupled changes.
 
+## Git branches
+
+- New branch names MUST start with `feat/`, `fix/`, `refactor/`, `refac/`, or `hotfix/`, unless the repository defines its own convention.
+
 ## Testing preferences
 
 - Prefer behavior tests (real inputs/outputs, observable effects) over implementation/interaction tests (asserting a mocked collaborator was called with specific args, e.g. `toHaveBeenCalledWith`). If mocking a collaborator is unavoidable, make sure that collaborator's own logic has real behavior-level coverage somewhere, and call it out if it doesn't.
