@@ -10,6 +10,7 @@ These files are not loaded up front. Read one when the task matches its row.
 | Implementing or debugging in an area the repo's `docs/solutions/` covers (category folders, YAML frontmatter with `module`, `tags`, `problem_type`) | the matching file in `docs/solutions/` |
 | Orienting in a repo that has `CONCEPTS.md`, or discussing its domain vocabulary | `CONCEPTS.md` |
 | Running tests, services, or the database in a Paseo worktree | the repo's `docs/worktrees.md`, when present |
+| A change that ships to production with a measurable effect (latency, query count, cost, error rate) | `~/.agents/references/metrics-log.md` |
 
 ## Directives
 
